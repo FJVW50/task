@@ -1,0 +1,38 @@
+{
+  "buildFiles": [
+    "/storage/emulated/0/AndroidIDEProjects/c/app/src/main/cpp/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/data/user/0/com.tom.rv2ide/files/home/android-sdk/cmake/4.1.2/bin/ninja",
+      "-C",
+      "/storage/emulated/0/AndroidIDEProjects/c/app/.cxx/Debug/39325h2e/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/data/user/0/com.tom.rv2ide/files/home/android-sdk/cmake/4.1.2/bin/ninja",
+    "-C",
+    "/storage/emulated/0/AndroidIDEProjects/c/app/.cxx/Debug/39325h2e/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "myapplication::@6890427a1f51a3e7e1df": {
+      "toolchain": "toolchain",
+      "abi": "armeabi-v7a",
+      "artifactName": "myapplication",
+      "output": "/storage/emulated/0/AndroidIDEProjects/c/app/build/intermediates/cxx/Debug/39325h2e/obj/armeabi-v7a/libmyapplication.so",
+      "runtimeFiles": []
+    }
+  },
+  "toolchains": {
+    "toolchain": {
+      "cCompilerExecutable": "/data/user/0/com.tom.rv2ide/files/home/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-arm64/bin/clang.lld",
+      "cppCompilerExecutable": "/data/user/0/com.tom.rv2ide/files/home/android-sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-arm64/bin/clang++.lld"
+    }
+  },
+  "cFileExtensions": [],
+  "cppFileExtensions": [
+    "cpp"
+  ]
+}

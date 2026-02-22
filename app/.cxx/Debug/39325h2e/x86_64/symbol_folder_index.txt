@@ -1,0 +1,1 @@
+/storage/emulated/0/AndroidIDEProjects/c/app/build/intermediates/cxx/Debug/39325h2e/obj/x86_64

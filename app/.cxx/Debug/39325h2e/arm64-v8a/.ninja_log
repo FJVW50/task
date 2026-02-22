@@ -1,0 +1,7 @@
+# ninja log v6
+5	5077	1771728477243263966	CMakeFiles/myapplication.dir/native-lib.cpp.o	29c01775522edfa
+5083	5281	1771728482323263964	/storage/emulated/0/AndroidIDEProjects/c/app/build/intermediates/cxx/Debug/39325h2e/obj/arm64-v8a/libmyapplication.so	349cd22c527cde6b
+274	5150	1771729275393263662	CMakeFiles/myapplication.dir/native-lib.cpp.o	29c01775522edfa
+5150	5599	1771729280273263660	/storage/emulated/0/AndroidIDEProjects/c/app/build/intermediates/cxx/Debug/39325h2e/obj/arm64-v8a/libmyapplication.so	349cd22c527cde6b
+397	3745	1771729725143263490	CMakeFiles/myapplication.dir/native-lib.cpp.o	29c01775522edfa
+3746	4080	1771729728493263489	/storage/emulated/0/AndroidIDEProjects/c/app/build/intermediates/cxx/Debug/39325h2e/obj/arm64-v8a/libmyapplication.so	349cd22c527cde6b

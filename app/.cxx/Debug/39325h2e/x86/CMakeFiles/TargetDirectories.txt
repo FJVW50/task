@@ -1,0 +1,3 @@
+/storage/emulated/0/AndroidIDEProjects/c/app/.cxx/Debug/39325h2e/x86/CMakeFiles/myapplication.dir
+/storage/emulated/0/AndroidIDEProjects/c/app/.cxx/Debug/39325h2e/x86/CMakeFiles/edit_cache.dir
+/storage/emulated/0/AndroidIDEProjects/c/app/.cxx/Debug/39325h2e/x86/CMakeFiles/rebuild_cache.dir
