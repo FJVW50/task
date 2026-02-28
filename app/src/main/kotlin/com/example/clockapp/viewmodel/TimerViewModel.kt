@@ -76,40 +76,54 @@ class TimerViewModel : ViewModel() {
      * 启动计时器
      */
     private fun startTimer(timerId: String) {
-        val timerIndex = _timers.indexOfFirst { it.id == timerId }
-        if (timerIndex == -1) return
-
-        val timer = _timers[timerIndex]
+        val timer = _timers.find { it.id == timerId } ?: return
 
         if (timer.remainingTimeMs <= 0) {
             return
         }
 
         // 更新计时器状态为运行中
-        _timers[timerIndex] = timer.copy(isRunning = true)
+        val timerIndex = _timers.indexOfFirst { it.id == timerId }
+        if (timerIndex != -1) {
+            _timers[timerIndex] = timer.copy(isRunning = true)
+        }
 
         // 为每个计时器启动独立的协程
         timerJobs[timerId]?.cancel()
         timerJobs[timerId] = viewModelScope.launch {
-            while (_timers[timerIndex].remainingTimeMs > 0 && _timers[timerIndex].isRunning) {
+            while (true) {
+                // 每次迭代重新查找计时器，避免索引失效
+                val currentTimer = _timers.find { it.id == timerId } ?: break
+                if (!currentTimer.isRunning) break
+                if (currentTimer.remainingTimeMs <= 0) break
+
                 delay(1000) // 每秒更新一次
-                // 更新剩余时间
-                _timers[timerIndex] = _timers[timerIndex].copy(
-                    remainingTimeMs = _timers[timerIndex].remainingTimeMs - 1000
-                )
-            }
 
-            // 倒计时结束
-            val finalTimer = _timers[timerIndex]
-            if (finalTimer.remainingTimeMs <= 0) {
-                _timers[timerIndex] = finalTimer.copy(
-                    isRunning = false,
-                    remainingTimeMs = 0
+                // 创建不可变副本进行更新
+                val updatedTimer = currentTimer.copy(
+                    remainingTimeMs = currentTimer.remainingTimeMs - 1000
                 )
+                val index = _timers.indexOfFirst { it.id == timerId }
+                if (index != -1) {
+                    _timers[index] = updatedTimer
+                }
 
-                // 播放铃声
-                if (finalTimer.isRingtoneEnabled) {
-                    playRingtone(finalTimer.ringtoneUri)
+                // 检查是否倒计时结束
+                if (updatedTimer.remainingTimeMs <= 0) {
+                    val finalTimer = updatedTimer.copy(
+                        isRunning = false,
+                        remainingTimeMs = 0
+                    )
+                    val finalIndex = _timers.indexOfFirst { it.id == timerId }
+                    if (finalIndex != -1) {
+                        _timers[finalIndex] = finalTimer
+                    }
+
+                    // 播放铃声
+                    if (finalTimer.isRingtoneEnabled) {
+                        playRingtone(finalTimer.ringtoneUri)
+                    }
+                    break
                 }
             }
         }

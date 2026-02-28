@@ -2,6 +2,8 @@ package com.example.clockapp.widget
 
 import android.content.Context
 import android.graphics.*
+import android.os.Handler
+import android.os.Looper
 import android.util.AttributeSet
 import android.view.View
 import kotlin.math.cos
@@ -19,11 +21,32 @@ class AnalogClockView @JvmOverloads constructor(
     private var centerY = 0f
     private var radius = 0f
 
+    // Handler 用于管理重绘循环
+    private val handler = Handler(Looper.getMainLooper())
+    private val updateRunnable = object : Runnable {
+        override fun run() {
+            invalidate()
+            handler.postDelayed(this, 1000)
+        }
+    }
+
     init {
         clockPaint.style = Paint.Style.STROKE
         clockPaint.strokeCap = Paint.Cap.ROUND
         textPaint.textAlign = Paint.Align.CENTER
         textPaint.textSize = 40f
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        // View 附加到窗口时开始重绘循环
+        handler.post(updateRunnable)
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        // View 从窗口分离时停止重绘循环，避免内存泄漏
+        handler.removeCallbacks(updateRunnable)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -35,41 +58,38 @@ class AnalogClockView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        
+
         // 绘制表盘背景
         clockPaint.color = Color.parseColor("#FFFFFF")
         clockPaint.strokeWidth = 4f
         clockPaint.style = Paint.Style.FILL
         canvas.drawCircle(centerX, centerY, radius, clockPaint)
-        
+
         // 绘制表盘边框
         clockPaint.style = Paint.Style.STROKE
         clockPaint.color = Color.parseColor("#81D4FA")
         clockPaint.strokeWidth = 4f
         canvas.drawCircle(centerX, centerY, radius, clockPaint)
-        
+
         // 绘制刻度和数字
         drawFace(canvas)
-        
+
         // 获取当前时间
         val now = System.currentTimeMillis()
         val calendar = java.util.Calendar.getInstance()
         calendar.timeInMillis = now
-        
+
         val hours = calendar.get(java.util.Calendar.HOUR_OF_DAY)
         val minutes = calendar.get(java.util.Calendar.MINUTE)
         val seconds = calendar.get(java.util.Calendar.SECOND)
-        
+
         // 绘制指针
         drawHands(canvas, hours, minutes, seconds)
-        
+
         // 绘制中心点
         clockPaint.color = Color.parseColor("#333333")
         clockPaint.style = Paint.Style.FILL
         canvas.drawCircle(centerX, centerY, 8f, clockPaint)
-        
-        // 每秒重绘
-        postInvalidateDelayed(1000)
     }
     
     private fun drawFace(canvas: Canvas) {

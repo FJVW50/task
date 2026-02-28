@@ -13,12 +13,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,8 +51,6 @@ import com.kyant.shapes.Capsule
 
 class MainActivity : ComponentActivity() {
 
-    private var selectedTimerIdForRingtone: String? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -75,6 +70,7 @@ class MainActivity : ComponentActivity() {
         val viewModel: TimerViewModel = viewModel()
         val context = LocalContext.current
         val backdrop = rememberLayerBackdrop()
+        var selectedTimerIdForRingtone by rememberSaveable { mutableStateOf<String?>(null) }
 
         // 铃声选择器
         val ringtonePickerLauncher = rememberLauncherForActivityResult(
