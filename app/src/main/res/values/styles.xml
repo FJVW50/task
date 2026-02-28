@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 标题样式 -->
+    <style name="TextAppearance.ClockApp.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    
+    <!-- 大标题样式 -->
+    <style name="TextAppearance.ClockApp.Headline">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <!-- 数字时钟样式 -->
+    <style name="TextAppearance.ClockApp.DigitalClock">
+        <item name="android:textSize">42sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/accent_primary</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+    
+    <!-- 倒计时时间样式 -->
+    <style name="TextAppearance.ClockApp.TimerTime">
+        <item name="android:textSize">56sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <!-- 按钮文字样式 -->
+    <style name="TextAppearance.ClockApp.Button">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <!-- 小按钮文字样式 -->
+    <style name="TextAppearance.ClockApp.SmallButton">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <!-- 标签文字样式 -->
+    <style name="TextAppearance.ClockApp.Label">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    
+    <!-- 滑块数值样式 -->
+    <style name="TextAppearance.ClockApp.SliderValue">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    
+    <!-- 删除按钮样式 -->
+    <style name="TextAppearance.ClockApp.DeleteButton">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+</resources>

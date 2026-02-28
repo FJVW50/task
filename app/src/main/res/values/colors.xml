@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 背景色 -->
+    <color name="background_primary">#1A1A2E</color>
+    <color name="background_secondary">#16213E</color>
+    
+    <!-- 强调色 -->
+    <color name="accent_primary">#00B4D8</color>
+    <color name="accent_secondary">#90E0EF</color>
+    <color name="accent_tertiary">#81D4FA</color>
+    
+    <!-- 功能色 -->
+    <color name="warning">#FFB703</color>
+    <color name="error">#EF476F</color>
+    <color name="success">#06D6A0</color>
+    
+    <!-- 时钟指针色 -->
+    <color name="clock_hour">#2196F3</color>
+    <color name="clock_minute">#03A9F4</color>
+    <color name="clock_second">#FF5722</color>
+    
+    <!-- 玻璃效果 -->
+    <color name="glass_background">#1AFFFFFF</color>
+    
+    <!-- 文字色 -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#CCFFFFFF</color>
+    <color name="text_tertiary">#80000000</color>
+    
+    <!-- 开关颜色 -->
+    <color name="toggle_track_light">#33787878</color>
+    <color name="toggle_track_dark">#5C787880</color>
+    <color name="toggle_accent_light">#34C759</color>
+    <color name="toggle_accent_dark">#30D158</color>
+</resources>
